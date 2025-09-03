@@ -1,0 +1,33 @@
+import pandas as pd
+
+df = pd.read_csv("db.csv")
+
+missing_count_Occupation = df['Occupation'].isnull().sum()
+print("Number of null values in Occupation:", missing_count_Occupation)
+missing_count_Satisfaction_Level = df['Satisfaction_Level'].isnull().sum()
+print("Number of null values in Satisfaction Level:", missing_count_Satisfaction_Level)
+
+df['Occupation'].fillna(df['Occupation'].mode()[0], inplace=True)
+print(df['Occupation'])
+
+count_Occupation = df['Occupation'].notnull().sum()
+print("Number of values in Occupation:", count_Occupation)
+count_Satisfaction_Level = df['Satisfaction_Level'].notnull().sum()
+print("Number of values in Satisfaction Level:", count_Satisfaction_Level)
+
+df['Satisfaction_Binary'] = df['Satisfaction_Level'].apply(lambda x: "High" if x > 0.7 else "Low")
+df
+
+purchase_numeric = {"Low" : 1, "High" :2, "Medium" : 3}
+
+df["Purchase_Level"] = df['Purchase_History'].map(purchase_numeric)
+df["Purchase_Level"]
+
+q1 = df['Income'].quantile(0.25)
+q2 = df['Income'].quantile(0.75)
+IQR = q2 - q1
+lower_bound = q1 - 1.5 * IQR
+upper_bound = q2 + 1.5 * IQR
+outliers = df[(df['Income'] < lower_bound) | (df['Income'] > upper_bound)]
+print("Outliers in the Income Column:")
+print(outliers)
